@@ -1,0 +1,16 @@
+read -p "Repo's Name: " NAME
+read -n 1 -p "Do you want your repo to be public? (y/n): " IS_PUBLIC
+echo
+
+if [[ "$IS_PUBLIC" == "y" || "$IS_PUBLIC" == "Y" ]]; then 
+	echo "Creating a public repo"
+	gh repo create $NAME --public
+else
+	gh repo create $NAME --private
+fi
+
+git init 
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/ManuelBanchero/$NAME.git
+git push -u origin main  
