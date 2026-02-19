@@ -1,3 +1,9 @@
+figlet -f slant "GitHub Repo Creator" | gum style \
+  --border thick \
+  --margin "1" \
+  --padding "1 3" \
+  | lolcat -p 1 -S 4
+
 read -p "Repo's Name: " NAME
 read -n 1 -p "Do you want your repo to be public? (y/n): " IS_PUBLIC
 echo
