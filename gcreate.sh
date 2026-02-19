@@ -3,9 +3,10 @@ read -n 1 -p "Do you want your repo to be public? (y/n): " IS_PUBLIC
 echo
 
 if [[ "$IS_PUBLIC" == "y" || "$IS_PUBLIC" == "Y" ]]; then 
-	echo "Creating a public repo"
+	echo "Creating a public repository"
 	gh repo create $NAME --public
 else
+	echo "Creating a private repository"
 	gh repo create $NAME --private
 fi
 
